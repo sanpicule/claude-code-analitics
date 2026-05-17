@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "allow": ["npm test", "npm run typecheck"]
+  }
+}
