@@ -305,6 +305,64 @@ npx claude-project-inspector --ci
 npx claude-project-inspector --json > claude-inspection-report.json
 ```
 
+## トラブルシューティング
+
+### ポートが競合して起動できない
+
+デフォルトでは `127.0.0.1:3333` でGUIサーバーを起動します。すでに別のプロセスが `3333` を使っている場合は、次のようなエラーになることがあります。
+
+```text
+listen EADDRINUSE: address already in use 127.0.0.1:3333
+```
+
+まず、別のポートで起動できるなら `--port` を指定するのが安全です。
+
+```bash
+npx claude-project-inspector --port 3334
+```
+
+既存の `3333` 番プロセスを停止したい場合は、macOS / Linux では以下で確認できます。
+
+```bash
+lsof -ti tcp:3333
+```
+
+表示されたPIDを指定して停止します。
+
+```bash
+kill <PID>
+```
+
+複数表示された場合:
+
+```bash
+kill <PID1> <PID2>
+```
+
+停止できない場合だけ、最後の手段として強制終了します。
+
+```bash
+kill -9 <PID>
+```
+
+コマンドを一行で実行する場合:
+
+```bash
+kill $(lsof -ti tcp:3333)
+```
+
+Windows PowerShell の場合は、以下でPIDを確認できます。
+
+```powershell
+Get-NetTCPConnection -LocalPort 3333 | Select-Object -ExpandProperty OwningProcess
+```
+
+停止する場合:
+
+```powershell
+Stop-Process -Id <PID>
+```
+
 ## 注意事項
 
 - このツールはローカルで対象プロジェクトを読み取ります
