@@ -16,6 +16,34 @@ Claude Project Inspector は、あなたのプロジェクトにある Claude Co
 
 ## インストールせずに使う
 
+### npm公開前にGitHubから使う
+
+現在このパッケージをnpm registryへ公開していない場合、次のようにGitHubリポジトリを指定して実行してください。
+
+```bash
+npx git+ssh://git@github.com/sanpicule/claude-code-analitics.git
+```
+
+HTTPSで取得したい場合:
+
+```bash
+npx github:sanpicule/claude-code-analitics
+```
+
+ポートを変えたい場合:
+
+```bash
+npx git+ssh://git@github.com/sanpicule/claude-code-analitics.git --port 3334
+```
+
+別の場所にあるプロジェクトを診断したい場合:
+
+```bash
+npx git+ssh://git@github.com/sanpicule/claude-code-analitics.git --target /path/to/your/project
+```
+
+### npm公開後に使う
+
 診断したいプロジェクトのルートで実行します。
 
 ```bash
@@ -27,6 +55,8 @@ npx claude-project-inspector
 ```text
 http://127.0.0.1:3333/
 ```
+
+npm registryに公開していない状態で `npx claude-project-inspector` を実行すると、`404 Not Found` になります。その場合は上のGitHub指定のコマンドを使ってください。
 
 ポートを変えたい場合:
 
@@ -43,6 +73,15 @@ npx claude-project-inspector --target /path/to/your/project
 ## 開発依存として追加する
 
 チームで同じコマンドを使いたい場合は、対象プロジェクトにdev dependencyとして追加できます。
+
+GitHubから追加する場合:
+
+```bash
+npm install -D git+ssh://git@github.com/sanpicule/claude-code-analitics.git
+npx claude-project-inspector
+```
+
+npm公開後に追加する場合:
 
 ```bash
 npm install -D claude-project-inspector
